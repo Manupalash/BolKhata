@@ -78,9 +78,9 @@ export default function Stock() {
     <div className="space-y-3">
       <PageTitle>Stock</PageTitle>
       {low > 0 && <Notice tone="error">{low} product{low > 1 ? 's are' : ' is'} low on stock</Notice>}
-      <ul className="space-y-2">
+      <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {data.map((p) => (
-          <li key={p.id}>
+          <li key={p.id} className="flex">
             <button className={`card flex min-h-16 w-full items-center justify-between gap-3 text-left ${p.low ? 'border-2 border-red-700 bg-red-50' : ''}`} onClick={() => setSelected(p)}>
               <span>
                 <span className="block font-bold">{p.name}</span>

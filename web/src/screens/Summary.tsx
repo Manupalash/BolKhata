@@ -15,7 +15,7 @@ export default function Summary() {
   return (
     <div className="space-y-3">
       <PageTitle>Daily summary</PageTitle>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2 md:max-w-lg">
         <input className="field" type="date" aria-label="Date" value={date} max={todayIST()} onChange={(e) => setDate(e.target.value || todayIST())} />
         <select className="field" aria-label="Filter by staff" value={staffId} onChange={(e) => setStaffId(e.target.value)}>
           <option value="">{me.role === 'owner' ? 'All staff' : 'Whole shop'}</option>
@@ -24,7 +24,7 @@ export default function Summary() {
       </div>
       {!data ? <Loading error={error} /> : (
         <>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3">
             <Stat label="Sales" paise={data.sales_paise} />
             <Stat label="Credit given" paise={data.credit_paise} tone="text-red-800" />
             <Stat label="Payments received" paise={data.payments_paise} tone="text-green-800" />
@@ -33,6 +33,7 @@ export default function Summary() {
             <Stat label="Purchases" paise={data.purchases_paise} />
           </div>
           <p className="text-sm text-stone-600">{data.entry_count} entries (undone entries are not counted)</p>
+          <div className="grid gap-3 md:grid-cols-2 md:items-start">
           <section className="card">
             <h2 className="mb-2 font-bold">Top customers</h2>
             {data.top_customers.map((c) => (
@@ -49,6 +50,7 @@ export default function Summary() {
             ))}
             {!data.low_stock.length && <p className="text-stone-600">Nothing is running low.</p>}
           </section>
+          </div>
         </>
       )}
     </div>

@@ -37,7 +37,7 @@ export function UndoBar({ response, onDone }: { response: CommitResponse; onDone
   };
 
   return (
-    <div className="fixed inset-x-0 top-[calc(0.5rem+env(safe-area-inset-top))] z-20 mx-auto flex w-[calc(100%-1.5rem)] max-w-[26.5rem] items-center justify-between gap-2 rounded-2xl bg-ink py-2 pr-2 pl-4 text-white shadow-xl" role="status">
+    <div className="fixed inset-x-0 top-[calc(0.5rem+env(safe-area-inset-top))] z-20 mx-auto flex w-[calc(100%-1.5rem)] max-w-md items-center justify-between gap-2 rounded-2xl bg-ink py-2 pr-2 pl-4 text-white shadow-xl" role="status">
       <span className="text-sm font-semibold">{error || `Entry #${current.id} ${current.undone ? 'undone' : 'saved'}`}</span>
       <button className="btn bg-white text-ink" disabled={busy} onClick={toggle}>{current.undone ? '↷ Redo' : '↶ Undo'}</button>
     </div>

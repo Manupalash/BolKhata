@@ -27,27 +27,27 @@ export default function Home() {
   const typeInstead = () => (aiOff ? manual() : setFlow({ kind: 'type', initial: '' }));
 
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-2">
-        <div className="col-span-2"><Stat label="Sales today" paise={summary.data?.sales_paise} /></div>
+    <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-6">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3 lg:col-start-1 lg:row-start-1 lg:grid-cols-2 xl:grid-cols-3">
+        <div className="col-span-2 md:col-span-1 lg:col-span-2 xl:col-span-1"><Stat label="Sales today" paise={summary.data?.sales_paise} /></div>
         <Stat label="Credit given" paise={summary.data?.credit_paise} tone="text-red-800" />
         <Stat label="Payments received" paise={summary.data?.payments_paise} tone="text-green-800" />
       </div>
 
-      <section>
+      <section className="lg:col-start-1 lg:row-start-2">
         <h2 className="mb-2 font-bold">Recent entries</h2>
         {recent.data ? (
-          <ul className="space-y-2">
+          <ul className="grid gap-2 md:grid-cols-2 md:items-start lg:grid-cols-1 xl:grid-cols-2">
             {recent.data.map((e) => <EntryRow key={e.id} entry={e} />)}
             {!recent.data.length && <li className="card text-stone-600">No entries yet.</li>}
           </ul>
         ) : <Loading error={recent.error} />}
       </section>
 
-      <button className="btn-secondary w-full" onClick={() => manual()}>✎ Manual entry</button>
+      <button className="btn-secondary w-full lg:col-start-1 lg:row-start-3" onClick={() => manual()}>✎ Manual entry</button>
 
-      {/* Pinned above the tab bar so the mic stays within thumb reach. */}
-      <div className="sticky bottom-16 z-10 -mx-4 flex flex-col items-center gap-1 bg-gradient-to-t from-paper from-75% to-transparent px-4 pt-8 pb-2">
+      {/* Phones: pinned above the tab bar, within thumb reach. Desktop: a panel beside the entries. */}
+      <div className="sticky bottom-16 z-10 -mx-4 flex flex-col items-center gap-1 bg-gradient-to-t from-paper from-75% to-transparent px-4 pt-8 pb-2 sm:-mx-6 lg:top-6 lg:bottom-auto lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mx-0 lg:gap-3 lg:rounded-2xl lg:border lg:border-stone-200 lg:bg-white lg:bg-none lg:p-6">
         {mode === 'browser' && !aiOff && (
           <div className="flex gap-1" role="radiogroup" aria-label="Voice language">
             {LANGS.map(([code, label]) => (

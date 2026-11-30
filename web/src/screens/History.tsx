@@ -55,7 +55,7 @@ export default function History() {
     <div className="space-y-3">
       <PageTitle>History</PageTitle>
       {me.role !== 'owner' && <p className="text-sm text-stone-600">Showing your entries.</p>}
-      <div className="grid grid-cols-2 gap-2">
+      <div className={`grid grid-cols-2 gap-2 ${me.role === 'owner' ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
         <button aria-pressed={filters.today} className={`btn ${filters.today ? 'bg-ink text-white' : 'border-2 border-stone-300 bg-white'}`} onClick={() => setFilters({ ...filters, today: !filters.today })}>Today only</button>
         <select className="field" aria-label="Filter by type" value={filters.type} onChange={(e) => setFilters({ ...filters, type: e.target.value })}>
           <option value="">All types</option><option value="sale">Sales</option><option value="payment">Payments</option><option value="return">Returns</option><option value="purchase">Purchases</option>
@@ -80,7 +80,7 @@ export default function History() {
         </div>
       )}
       {entries.data ? (
-        <ul className="space-y-2">
+        <ul className="grid gap-2 lg:grid-cols-2 lg:items-start">
           {entries.data.map((e) => (
             <EntryRow
               key={e.id}

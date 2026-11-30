@@ -28,7 +28,8 @@ export default function CustomerLedger({ id }: { id: number }) {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="grid grid-cols-1 gap-3 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:gap-6">
+      <div className="space-y-3 lg:sticky lg:top-6">
       <a className="btn -ml-4 text-brand" href="#/customers">← Customers</a>
       <PageTitle>{customer.name}</PageTitle>
       <div className="card text-center">
@@ -41,6 +42,7 @@ export default function CustomerLedger({ id }: { id: number }) {
         <summary className="flex min-h-12 cursor-pointer items-center font-bold">WhatsApp statement</summary>
         <WhatsAppShare initial={statement} customerId={customer.id} label="Send statement" reload={async () => (await api<Ledger>(`/customers/${id}`)).statement satisfies WhatsAppMessage} />
       </details>
+      </div>
       <ul className="space-y-2">
         {entries.map((e) => <EntryRow key={e.id} entry={e} running={e.running_balance_paise} />)}
         {!entries.length && <li className="card text-stone-600">No entries yet.</li>}

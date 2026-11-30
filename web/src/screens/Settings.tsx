@@ -33,9 +33,11 @@ export default function Settings() {
   );
 
   return (
-    <div className="space-y-4">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
+      <div className="lg:col-span-2 lg:space-y-4">
       <PageTitle>Staff &amp; settings</PageTitle>
       {note && <Notice tone={note.tone}>{note.text}</Notice>}
+      </div>
 
       <form className="card space-y-3" onSubmit={(e) => { e.preventDefault(); void run(async () => setShop(await api<Shop>('/shop', { method: 'PATCH', json: details })), 'Shop saved.'); }}>
         <h2 className="font-bold">Shop</h2>

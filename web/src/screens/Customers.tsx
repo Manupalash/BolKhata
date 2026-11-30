@@ -17,8 +17,8 @@ export default function Customers() {
     <div className="space-y-3">
       <PageTitle>Customers</PageTitle>
       <p className="font-semibold">Total pending <span className="text-xl font-extrabold text-red-800">{formatPaise(owed)}</span></p>
-      <input className="field" type="search" placeholder="Search name, nickname or phone" aria-label="Search customers" value={search} onChange={(e) => setSearch(e.target.value)} />
-      <ul className="space-y-2">
+      <input className="field md:max-w-md" type="search" placeholder="Search name, nickname or phone" aria-label="Search customers" value={search} onChange={(e) => setSearch(e.target.value)} />
+      <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
         {shown.map((c) => (
           <li key={c.id}>
             <a href={`#/customers/${c.id}`} className="card flex min-h-16 items-center justify-between gap-3 active:bg-stone-100">

@@ -29,6 +29,9 @@ const TABS = [
   ['#/', 'Home', '⌂'], ['#/customers', 'Customers', '☺'], ['#/stock', 'Stock', '▦'], ['#/history', 'History', '↺'], ['#/summary', 'Summary', '∑'],
 ] as const;
 
+/** Shared page width and side padding, so the header, banner and content line up. */
+const WIDTH = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8';
+
 function useHashRoute(): string {
   const [hash, setHash] = useState(location.hash || '#/');
   useEffect(() => {
@@ -149,34 +152,52 @@ export default function App() {
     : route === '#/settings' ? <Settings />
     : <Home />;
 
+  const owner = session.staff.role === 'owner';
+  const links = owner ? [...TABS, ['#/settings', 'Settings', '⚙'] as const] : TABS;
+  const isActive = (href: string) => (href === '#/' ? route === '#/' : route.startsWith(href));
+
   return (
     <AppContext.Provider value={app}>
-      <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-paper">
-        <header className="flex items-center justify-between gap-2 bg-brand px-4 py-2 text-white">
-          <div className="min-w-0">
-            <div className="text-lg leading-tight font-black">BolKhaata</div>
-            <div className="truncate text-xs">{session.shop.name}</div>
+      {/* Phones and tablets: top bar + bottom tabs. Large screens: a sidebar and a wide content area. */}
+      <div className="flex min-h-dvh flex-col bg-paper lg:pl-60">
+        <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col bg-brand p-3 text-white lg:flex">
+          <div className="px-3 py-2">
+            <div className="text-2xl font-black">BolKhaata</div>
+            <div className="text-sm text-white/80">{session.shop.name}</div>
           </div>
-          <div className="flex items-center gap-1">
-            {session.staff.role === 'owner' && <a href="#/settings" className="btn min-w-12 px-2 text-2xl" aria-label="Staff and settings">⚙</a>}
-            <button className="btn rounded-full border border-white/60 px-3 text-sm" onClick={app.logout} aria-label={`Signed in as ${session.staff.name}. Switch user`}>{session.staff.name} ⎋</button>
+          <nav className="mt-4 flex flex-col gap-1" aria-label="Main">
+            {links.map(([href, label, icon]) => (
+              <a key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={`flex min-h-12 items-center gap-3 rounded-xl px-3 font-bold ${isActive(href) ? 'bg-white text-brand' : 'hover:bg-white/10'}`}>
+                <span className="w-6 text-center text-xl" aria-hidden="true">{icon}</span>{label}
+              </a>
+            ))}
+          </nav>
+          <button className="btn mt-auto border border-white/60 hover:bg-white/10" onClick={app.logout} aria-label={`Signed in as ${session.staff.name}. Switch user`}>{session.staff.name} ⎋</button>
+        </aside>
+        <header className="bg-brand text-white lg:hidden">
+          <div className={`${WIDTH} flex items-center justify-between gap-2 py-2`}>
+            <div className="min-w-0">
+              <div className="text-lg leading-tight font-black">BolKhaata</div>
+              <div className="truncate text-xs">{session.shop.name}</div>
+            </div>
+            <div className="flex items-center gap-1">
+              {owner && <a href="#/settings" className="btn min-w-12 px-2 text-2xl" aria-label="Staff and settings">⚙</a>}
+              <button className="btn rounded-full border border-white/60 px-3 text-sm" onClick={app.logout} aria-label={`Signed in as ${session.staff.name}. Switch user`}>{session.staff.name} ⎋</button>
+            </div>
           </div>
         </header>
         {health && !health.llm && (
-          <div className="px-4 pt-3"><Notice>AI key not set: voice parsing disabled. Manual entry works.</Notice></div>
+          <div className={`${WIDTH} pt-3 lg:pt-6`}><Notice>AI key not set: voice parsing disabled. Manual entry works.</Notice></div>
         )}
-        <main className="flex-1 px-4 pt-3 pb-24">
+        <main className={`${WIDTH} flex-1 pt-3 pb-24 lg:pt-6 lg:pb-10`}>
           <Suspense fallback={<Loading />}>{screen}</Suspense>
         </main>
-        <nav className="fixed inset-x-0 bottom-0 z-20 mx-auto grid h-16 max-w-md grid-cols-5 border-t border-stone-300 bg-white" aria-label="Main">
-          {TABS.map(([href, label, icon]) => {
-            const active = href === '#/' ? route === '#/' : route.startsWith(href);
-            return (
-              <a key={href} href={href} aria-current={active ? 'page' : undefined} className={`flex flex-col items-center justify-center text-xs font-bold ${active ? 'border-t-4 border-brand text-brand' : 'text-stone-600'}`}>
-                <span className="text-xl leading-none" aria-hidden="true">{icon}</span>{label}
-              </a>
-            );
-          })}
+        <nav className="fixed inset-x-0 bottom-0 z-20 grid h-16 grid-cols-5 border-t border-stone-300 bg-white lg:hidden" aria-label="Main">
+          {TABS.map(([href, label, icon]) => (
+            <a key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={`flex flex-col items-center justify-center text-xs font-bold ${isActive(href) ? 'border-t-4 border-brand text-brand' : 'text-stone-600'}`}>
+              <span className="text-xl leading-none" aria-hidden="true">{icon}</span>{label}
+            </a>
+          ))}
         </nav>
         {undo && flow.kind === 'idle' && <UndoBar key={undo.entry.id} response={undo} onDone={hideUndo} />}
         <Suspense fallback={null}>

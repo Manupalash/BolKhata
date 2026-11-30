@@ -32,7 +32,7 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
 
   return (
     <main
-      className="mx-auto flex min-h-dvh max-w-md flex-col items-center gap-5 bg-paper px-4 py-8"
+      className="flex min-h-dvh flex-col items-center gap-5 bg-paper px-4 py-8 sm:justify-center"
       onKeyDown={(e) => {
         if (!selected) return;
         if (/^\d$/.test(e.key)) void press(e.key);
@@ -47,7 +47,7 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
       {data && !selected && (
         <>
           <p className="font-bold">Who is using the app?</p>
-          <div className="grid w-full grid-cols-2 gap-3">
+          <div className="grid w-full max-w-md grid-cols-2 gap-3 md:max-w-2xl md:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]">
             {data.staff.map((s) => (
               <button key={s.id} className="card flex min-h-32 flex-col items-center justify-center gap-1 active:bg-stone-100" onClick={() => { setSelected(s); setPin(''); setMessage(''); }}>
                 <span className="flex size-14 items-center justify-center rounded-full bg-brand text-2xl font-bold text-white">{s.name[0]}</span>

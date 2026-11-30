@@ -7,7 +7,7 @@
   --color-ink: #1c1917;
 }
 
-html { background: #e7e1db; }
+html { background: var(--color-paper); }
 body { margin: 0; color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
 
 @utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-base font-semibold select-none disabled:opacity-50; }

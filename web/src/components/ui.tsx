@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { formatPaise } from '../lib/format';
 
-/** Bottom sheet on phones, centred column on desktop. */
+/** A bottom sheet on phones and a centred dialog on larger screens. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -9,8 +9,8 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
   return (
-    <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/50" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="flex max-h-[94dvh] w-full max-w-md flex-col rounded-t-3xl bg-paper">
+    <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/50 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="flex max-h-[94dvh] w-full flex-col rounded-t-3xl bg-paper sm:max-h-full sm:max-w-lg sm:rounded-3xl sm:shadow-2xl">
         <div className="flex items-center justify-between px-4 pt-3">
           <h2 className="text-lg font-bold">{title}</h2>
           <button className="btn min-w-12 text-2xl text-stone-600" onClick={onClose} aria-label="Close">✕</button>
