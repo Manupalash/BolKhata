@@ -1,0 +1,520 @@
+[
+  {
+    "id": "1-self-correction-half-credit",
+    "text": "Ramesh ko 20 piece Kanchi silk, 1200 rate, aadha udhaar… nahi, 15 piece.",
+    "expected": {
+      "intent": "transaction",
+      "type": "sale",
+      "language": "mixed",
+      "customer": {
+        "spoken": "Ramesh",
+        "normalized": "Ramesh"
+      },
+      "items": [
+        {
+          "spoken": "Kanchi silk",
+          "normalized": "Kanchi Silk",
+          "qty": 15,
+          "unit": "piece",
+          "rate": 1200
+        }
+      ],
+      "total": 18000,
+      "spoken_total": null,
+      "paid": 9000,
+      "pending": 9000,
+      "payment_hint": "half_credit",
+      "corrections_applied": [
+        {
+          "field": "items[0].qty",
+          "from": 20,
+          "to": 15,
+          "cue": "nahi"
+        }
+      ],
+      "confidence": 0.95
+    },
+    "resolved": {
+      "customer": "ambiguous",
+      "products": [
+        "Kanchi Silk Saree"
+      ],
+      "total": 18000,
+      "paid": 9000,
+      "pending": 9000
+    }
+  },
+  {
+    "id": "2-nickname-cash-default-rate",
+    "text": "RK ko 5 kilo toor dal, cash",
+    "expected": {
+      "intent": "transaction",
+      "type": "sale",
+      "language": "hi",
+      "customer": {
+        "spoken": "RK",
+        "normalized": "RK"
+      },
+      "items": [
+        {
+          "spoken": "toor dal",
+          "normalized": "Toor Dal",
+          "qty": 5,
+          "unit": "kg",
+          "rate": null
+        }
+      ],
+      "total": null,
+      "spoken_total": null,
+      "paid": null,
+      "pending": null,
+      "payment_hint": "full_paid",
+      "corrections_applied": [],
+      "confidence": 0.95
+    },
+    "resolved": {
+      "customer": "Ramesh Kumar",
+      "products": [
+        "Toor Dal"
+      ],
+      "total": 800,
+      "paid": 800,
+      "pending": 0
+    }
+  },
+  {
+    "id": "3-ambiguous-customer",
+    "text": "Ramesh ko 2 cotton saree pura udhaar",
+    "expected": {
+      "intent": "transaction",
+      "type": "sale",
+      "language": "hi",
+      "customer": {
+        "spoken": "Ramesh",
+        "normalized": "Ramesh"
+      },
+      "items": [
+        {
+          "spoken": "cotton saree",
+          "normalized": "Cotton Saree",
+          "qty": 2,
+          "unit": "saree",
+          "rate": null
+        }
+      ],
+      "total": null,
+      "spoken_total": null,
+      "paid": 0,
+      "pending": null,
+      "payment_hint": "full_credit",
+      "corrections_applied": [],
+      "confidence": 0.95
+    },
+    "resolved": {
+      "customer": "ambiguous",
+      "candidates": [
+        "Ramesh Kumar",
+        "Ramesh Reddy"
+      ],
+      "products": [
+        "Cotton Saree"
+      ],
+      "total": 1600,
+      "paid": 0,
+      "pending": 1600
+    }
+  },
+  {
+    "id": "4-payment",
+    "text": "Abdul bhai ne 5000 diya",
+    "expected": {
+      "intent": "transaction",
+      "type": "payment",
+      "language": "hi",
+      "customer": {
+        "spoken": "Abdul bhai",
+        "normalized": "Abdul"
+      },
+      "items": [],
+      "total": 5000,
+      "spoken_total": null,
+      "paid": 5000,
+      "pending": 0,
+      "payment_hint": "amount",
+      "corrections_applied": [],
+      "confidence": 0.95
+    },
+    "resolved": {
+      "customer": "Abdul Rahman",
+      "products": [],
+      "total": 5000,
+      "paid": 5000,
+      "pending": 0
+    }
+  },
+  {
+    "id": "5-return",
+    "text": "Lakshmi amma 1 saree wapas, Pochampally",
+    "expected": {
+      "intent": "transaction",
+      "type": "return",
+      "language": "mixed",
+      "customer": {
+        "spoken": "Lakshmi amma",
+        "normalized": "Lakshmi"
+      },
+      "items": [
+        {
+          "spoken": "Pochampally",
+          "normalized": "Pochampally Saree",
+          "qty": 1,
+          "unit": "saree",
+          "rate": null
+        }
+      ],
+      "total": null,
+      "spoken_total": null,
+      "paid": null,
+      "pending": null,
+      "payment_hint": "none",
+      "corrections_applied": [],
+      "confidence": 0.95
+    },
+    "resolved": {
+      "customer": "Lakshmi Devi",
+      "products": [
+        "Pochampally Saree"
+      ],
+      "total": 2500,
+      "paid": 0,
+      "pending": 2500
+    }
+  },
+  {
+    "id": "6-telugu-mix-part-paid",
+    "text": "Venkat garu ki 10 litre oil, 180 rate, 1000 ichcharu",
+    "expected": {
+      "intent": "transaction",
+      "type": "sale",
+      "language": "te",
+      "customer": {
+        "spoken": "Venkat garu",
+        "normalized": "Venkat"
+      },
+      "items": [
+        {
+          "spoken": "oil",
+          "normalized": "Oil",
+          "qty": 10,
+          "unit": "litre",
+          "rate": 180
+        }
+      ],
+      "total": 1800,
+      "spoken_total": null,
+      "paid": 1000,
+      "pending": 800,
+      "payment_hint": "amount",
+      "corrections_applied": [],
+      "confidence": 0.95
+    },
+    "resolved": {
+      "customer": "Venkat Rao",
+      "products": [
+        "Sunflower Oil"
+      ],
+      "total": 1800,
+      "paid": 1000,
+      "pending": 800
+    }
+  },
+  {
+    "id": "7-unknown-customer",
+    "text": "Suresh ko 3 bedsheet",
+    "expected": {
+      "intent": "transaction",
+      "type": "sale",
+      "language": "hi",
+      "customer": {
+        "spoken": "Suresh",
+        "normalized": "Suresh"
+      },
+      "items": [
+        {
+          "spoken": "bedsheet",
+          "normalized": "Bedsheet",
+          "qty": 3,
+          "unit": "piece",
+          "rate": null
+        }
+      ],
+      "total": null,
+      "spoken_total": null,
+      "paid": null,
+      "pending": null,
+      "payment_hint": "none",
+      "corrections_applied": [],
+      "confidence": 0.95
+    },
+    "resolved": {
+      "customer": "unknown",
+      "products": [
+        "Bedsheet"
+      ],
+      "total": 1350,
+      "paid": 1350,
+      "pending": 0
+    }
+  },
+  {
+    "id": "8-purchase",
+    "text": "Supplier se 50 kilo sugar liya 42 rate",
+    "expected": {
+      "intent": "transaction",
+      "type": "purchase",
+      "language": "hi",
+      "customer": null,
+      "items": [
+        {
+          "spoken": "sugar",
+          "normalized": "Sugar",
+          "qty": 50,
+          "unit": "kg",
+          "rate": 42
+        }
+      ],
+      "total": 2100,
+      "spoken_total": null,
+      "paid": null,
+      "pending": null,
+      "payment_hint": "none",
+      "corrections_applied": [],
+      "confidence": 0.95
+    },
+    "resolved": {
+      "customer": null,
+      "products": [
+        "Sugar"
+      ],
+      "total": 2100,
+      "paid": 2100,
+      "pending": 0,
+      "stock_change": {
+        "Sugar": 50
+      }
+    }
+  },
+  {
+    "id": "9-rate-correction",
+    "text": "Priya Textiles 10 meter blouse piece 150, wait, 120 rate, half credit",
+    "expected": {
+      "intent": "transaction",
+      "type": "sale",
+      "language": "mixed",
+      "customer": {
+        "spoken": "Priya Textiles",
+        "normalized": "Priya Textiles"
+      },
+      "items": [
+        {
+          "spoken": "blouse piece",
+          "normalized": "Blouse Piece",
+          "qty": 10,
+          "unit": "meter",
+          "rate": 120
+        }
+      ],
+      "total": 1200,
+      "spoken_total": null,
+      "paid": 600,
+      "pending": 600,
+      "payment_hint": "half_credit",
+      "corrections_applied": [
+        {
+          "field": "items[0].rate",
+          "from": 150,
+          "to": 120,
+          "cue": "wait"
+        }
+      ],
+      "confidence": 0.95
+    },
+    "resolved": {
+      "customer": "Priya Textiles",
+      "products": [
+        "Blouse Piece"
+      ],
+      "total": 1200,
+      "paid": 600,
+      "pending": 600
+    }
+  },
+  {
+    "id": "10-query-credit-today",
+    "text": "aaj kitna udhaar gaya?",
+    "expected": {
+      "intent": "query",
+      "query_type": "credit_given_today",
+      "language": "hi",
+      "customer": null,
+      "product": null
+    }
+  },
+  {
+    "id": "11-query-balance",
+    "text": "Ramesh Reddy ka kitna baaki hai?",
+    "expected": {
+      "intent": "query",
+      "query_type": "customer_balance",
+      "language": "hi",
+      "customer": {
+        "spoken": "Ramesh Reddy",
+        "normalized": "Ramesh Reddy"
+      },
+      "product": null
+    },
+    "resolved": {
+      "customer": "Ramesh Reddy"
+    }
+  },
+  {
+    "id": "12-query-stock",
+    "text": "Kanchi silk kitna bacha hai?",
+    "expected": {
+      "intent": "query",
+      "query_type": "stock_level",
+      "language": "hi",
+      "customer": null,
+      "product": {
+        "spoken": "Kanchi silk",
+        "normalized": "Kanchi Silk"
+      }
+    },
+    "resolved": {
+      "products": [
+        "Kanchi Silk Saree"
+      ]
+    }
+  },
+  {
+    "id": "13-fraction-unknown-customer",
+    "text": "dedh kilo chai patti Ravi ke customer ko",
+    "expected": {
+      "intent": "transaction",
+      "type": "sale",
+      "language": "hi",
+      "customer": {
+        "spoken": "Ravi ke customer",
+        "normalized": "Ravi ke customer"
+      },
+      "items": [
+        {
+          "spoken": "chai patti",
+          "normalized": "Chai Patti",
+          "qty": 1.5,
+          "unit": "kg",
+          "rate": null
+        }
+      ],
+      "total": null,
+      "spoken_total": null,
+      "paid": null,
+      "pending": null,
+      "payment_hint": "none",
+      "corrections_applied": [],
+      "confidence": 0.95
+    },
+    "resolved": {
+      "customer": "unknown",
+      "products": [
+        "Tea Powder"
+      ],
+      "total": 480,
+      "paid": 480,
+      "pending": 0
+    }
+  },
+  {
+    "id": "14-number-words-correction",
+    "text": "RK ko bees piece soap, actually pandrah",
+    "expected": {
+      "intent": "transaction",
+      "type": "sale",
+      "language": "mixed",
+      "customer": {
+        "spoken": "RK",
+        "normalized": "RK"
+      },
+      "items": [
+        {
+          "spoken": "soap",
+          "normalized": "Soap",
+          "qty": 15,
+          "unit": "piece",
+          "rate": null
+        }
+      ],
+      "total": null,
+      "spoken_total": null,
+      "paid": null,
+      "pending": null,
+      "payment_hint": "none",
+      "corrections_applied": [
+        {
+          "field": "items[0].qty",
+          "from": 20,
+          "to": 15,
+          "cue": "actually"
+        }
+      ],
+      "confidence": 0.95
+    },
+    "resolved": {
+      "customer": "Ramesh Kumar",
+      "products": [
+        "Soap"
+      ],
+      "total": 5400,
+      "paid": 5400,
+      "pending": 0
+    }
+  },
+  {
+    "id": "15-cancel",
+    "text": "sale cancel",
+    "expected": {
+      "intent": "unknown",
+      "language": "en"
+    }
+  },
+  {
+    "id": "16-gibberish",
+    "text": "blah blah umm kya woh",
+    "expected": {
+      "intent": "unknown",
+      "language": "mixed"
+    }
+  },
+  {
+    "id": "17-query-sales",
+    "text": "aaj kitni sale hui?",
+    "expected": {
+      "intent": "query",
+      "query_type": "sales_today",
+      "language": "hi",
+      "customer": null,
+      "product": null
+    }
+  },
+  {
+    "id": "18-query-payments",
+    "text": "aaj kitna payment aaya?",
+    "expected": {
+      "intent": "query",
+      "query_type": "payments_today",
+      "language": "hi",
+      "customer": null,
+      "product": null
+    }
+  }
+]

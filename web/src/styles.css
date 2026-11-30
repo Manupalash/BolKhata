@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #7a1f3d;
+  --color-brand-dark: #5a1530;
+  --color-paper: #faf7f4;
+  --color-ink: #1c1917;
+}
+
+html { background: #e7e1db; }
+body { margin: 0; color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
+
+@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-base font-semibold select-none disabled:opacity-50; }
+
+@layer components {
+  .btn-primary { @apply btn bg-brand text-white active:bg-brand-dark; }
+  .btn-secondary { @apply btn border-2 border-stone-300 bg-white text-ink active:bg-stone-100; }
+  .btn-danger { @apply btn border-2 border-red-800 bg-white text-red-800; }
+  .card { @apply rounded-2xl border border-stone-200 bg-white p-4; }
+  .field { @apply min-h-12 w-full rounded-xl border-2 border-stone-300 bg-white px-3 text-base; }
+  .label { @apply mb-1 block text-sm font-semibold text-stone-700; }
+  .chip { @apply btn rounded-full border-2 border-brand bg-white text-brand; }
+}
+
+@keyframes pulse-ring { from { transform: scale(1); opacity: .45; } to { transform: scale(1.5); opacity: 0; } }
+.pulse-ring { animation: pulse-ring 1.2s ease-out infinite; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pulse-ring { animation: none; } }
