@@ -2,7 +2,6 @@
 import type Database from 'better-sqlite3';
 import { roundQty, rupeesToPaise } from '../../../shared/money';
 import type { EntryType, Lang } from '../../../shared/types';
-import { hashPin } from '../services/auth';
 import { addAlias, createEntry, STOCK_SIGN } from '../services/ledger';
 import { DAY_MS, istDate, istDayRange } from '../services/time';
 import type { Db } from './client';
@@ -93,8 +92,8 @@ export function seedIfEmpty(db: Db, sqlite: Database.Database, now: number = Dat
 
   sqlite.transaction(() => {
     db.insert(shop).values({ id: 1, name: 'Lakshmi Silks & General', owner_name: 'Srinivas', default_lang: 'hi' }).run();
-    const owner = db.insert(staff).values({ name: 'Srinivas', pin_hash: hashPin('1234'), role: 'owner' }).returning().get();
-    const ravi = db.insert(staff).values({ name: 'Ravi', pin_hash: hashPin('1111'), role: 'staff' }).returning().get();
+    const owner = db.insert(staff).values({ name: 'Srinivas', role: 'owner' }).returning().get();
+    const ravi = db.insert(staff).values({ name: 'Ravi', role: 'staff' }).returning().get();
     const created = now - 30 * DAY_MS;
 
     const customerIds = new Map<string, number>();

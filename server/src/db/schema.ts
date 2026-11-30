@@ -13,7 +13,6 @@ export const shop = sqliteTable('shop', {
 export const staff = sqliteTable('staff', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   name: text('name').notNull(),
-  pin_hash: text('pin_hash').notNull(),
   role: text('role', { enum: ['owner', 'staff'] }).notNull(),
   active: integer('active', { mode: 'boolean' }).notNull().default(true),
 });

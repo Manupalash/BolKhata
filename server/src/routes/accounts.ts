@@ -3,12 +3,10 @@ import { and, eq, ne } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { shop, staff } from '../db/schema';
-import { hashPin, toStaff } from '../services/auth';
+import { toStaff } from '../services/auth';
 import { getShop } from '../services/catalog';
 import { LedgerError } from '../services/ledger';
 import { body, idParam, langSchema, requireOwner, text, type AppEnv, type Deps } from './common';
-
-const pin = z.string().regex(/^\d{4}$/, 'PIN must be 4 digits');
 
 export function accountRoutes({ db, auth }: Deps) {
   const r = new Hono<AppEnv>();
@@ -22,9 +20,9 @@ export function accountRoutes({ db, auth }: Deps) {
   );
 
   r.post('/auth/login', async (c) => {
-    const input = await body(c, z.object({ staff_id: z.number().int(), pin }));
-    const result = auth.login(input.staff_id, input.pin);
-    if ('error' in result) return c.json({ error: result.error, code: 'LOGIN_FAILED' }, result.locked ? 429 : 401);
+    const input = await body(c, z.object({ staff_id: z.number().int() }));
+    const result = auth.login(input.staff_id);
+    if (!result) return c.json({ error: 'That staff member is not available', code: 'LOGIN_FAILED' }, 401);
     return c.json(result);
   });
 
@@ -52,8 +50,8 @@ export function accountRoutes({ db, auth }: Deps) {
 
   r.post('/staff', async (c) => {
     requireOwner(c);
-    const input = await body(c, z.object({ name: text(40), pin, role: z.enum(['owner', 'staff']) }));
-    const row = db.insert(staff).values({ name: input.name, role: input.role, pin_hash: hashPin(input.pin) }).returning().get();
+    const input = await body(c, z.object({ name: text(40), role: z.enum(['owner', 'staff']) }));
+    const row = db.insert(staff).values({ name: input.name, role: input.role }).returning().get();
     return c.json(toStaff(row), 201);
   });
 
@@ -61,7 +59,7 @@ export function accountRoutes({ db, auth }: Deps) {
   r.patch('/staff/:id', async (c) => {
     requireOwner(c);
     const id = idParam(c);
-    const input = await body(c, z.object({ name: text(40), pin, active: z.boolean() }).partial());
+    const input = await body(c, z.object({ name: text(40), active: z.boolean() }).partial());
     const target = db.select().from(staff).where(eq(staff.id, id)).get();
     if (!target) throw new LedgerError('NOT_FOUND', 'Staff member not found', 404);
     if (input.active === false) {
@@ -74,12 +72,11 @@ export function accountRoutes({ db, auth }: Deps) {
       .set({
         name: input.name ?? target.name,
         active: input.active ?? target.active,
-        pin_hash: input.pin ? hashPin(input.pin) : target.pin_hash,
       })
       .where(eq(staff.id, id))
       .returning()
       .get();
-    if (input.pin || input.active === false) auth.revokeAll(id);
+    if (input.active === false) auth.revokeAll(id);
     return c.json(toStaff(row));
   });
 

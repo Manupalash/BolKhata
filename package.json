@@ -20,7 +20,6 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
-    "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.13.23",

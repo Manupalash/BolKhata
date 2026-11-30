@@ -10,7 +10,7 @@ export default function Settings() {
   const { staff: me, shop, setShop, health, version, refresh } = useApp();
   const staff = useData<Staff[]>('/staff', version);
   const [details, setDetails] = useState(shop);
-  const [adding, setAdding] = useState<{ name: string; pin: string; role: Role }>({ name: '', pin: '', role: 'staff' });
+  const [adding, setAdding] = useState<{ name: string; role: Role }>({ name: '', role: 'staff' });
   const [note, setNote] = useState<{ tone: 'info' | 'error'; text: string } | null>(null);
 
   if (me.role !== 'owner') return <Notice>Only the owner can open settings.</Notice>;
@@ -58,10 +58,6 @@ export default function Settings() {
           <div key={s.id} className="flex min-h-14 items-center justify-between gap-2 border-t border-stone-100">
             <span><strong>{s.name}</strong> <span className="text-sm text-stone-600">{s.role}</span></span>
             <span className="flex gap-2">
-              <button className="btn-secondary px-3 text-sm" onClick={() => {
-                const pin = window.prompt(`New 4-digit PIN for ${s.name}`);
-                if (pin) void run(() => api(`/staff/${s.id}`, { method: 'PATCH', json: { pin } }), 'PIN changed. They must sign in again.');
-              }}>PIN</button>
               {s.id !== me.id && <button className="btn-danger px-3 text-sm" onClick={() => {
                 if (window.confirm(`Remove ${s.name}? Their past entries stay in history.`)) void run(() => api(`/staff/${s.id}`, { method: 'PATCH', json: { active: false } }), `${s.name} removed.`);
               }}>Remove</button>}
@@ -70,13 +66,10 @@ export default function Settings() {
         ))}
         <form className="space-y-2 border-t-2 border-stone-200 pt-3" onSubmit={(e) => {
           e.preventDefault();
-          void run(async () => { await api('/staff', { json: adding }); setAdding({ name: '', pin: '', role: 'staff' }); }, 'Staff added.');
+          void run(async () => { await api('/staff', { json: adding }); setAdding({ name: '', role: 'staff' }); }, 'Staff added.');
         }}>
           <input className="field" required placeholder="Name" aria-label="New staff name" value={adding.name} onChange={(e) => setAdding({ ...adding, name: e.target.value })} />
-          <div className="grid grid-cols-2 gap-2">
-            <input className="field" required inputMode="numeric" pattern="\d{4}" maxLength={4} type="password" autoComplete="off" placeholder="4-digit PIN" aria-label="New staff PIN" value={adding.pin} onChange={(e) => setAdding({ ...adding, pin: e.target.value })} />
-            <select className="field" aria-label="New staff role" value={adding.role} onChange={(e) => setAdding({ ...adding, role: e.target.value as Role })}><option value="staff">Staff</option><option value="owner">Owner</option></select>
-          </div>
+          <select className="field" aria-label="New staff role" value={adding.role} onChange={(e) => setAdding({ ...adding, role: e.target.value as Role })}><option value="staff">Staff</option><option value="owner">Owner</option></select>
           <button className="btn-secondary w-full">+ Add staff</button>
         </form>
       </section>

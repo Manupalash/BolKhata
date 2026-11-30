@@ -13,12 +13,7 @@ docker compose up --build
 
 Open <http://localhost:3000>. No `.env` file and no API key are needed.
 
-| Who | Role | PIN |
-| --- | --- | --- |
-| Srinivas | Owner | `1234` |
-| Ravi | Staff | `1111` |
-
-These are demo PINs from the seed data. Change them under ⚙ **Staff and settings** before any real use.
+On the first screen, tap **Srinivas** (owner) or **Ravi** (staff). There is no PIN or password, so anyone who can open the app can act as the owner. Run it only on a trusted device or network.
 
 The database lives in `./data/bolkhaata.db`. On first start the app migrates it and loads a demo shop (6 customers, 12 products, a week of entries). To reset the demo, stop the app, delete `./data/bolkhaata.db*` and start again. "Today" figures are dated from the day the database was first seeded.
 
@@ -94,7 +89,7 @@ mic → /api/stt → /api/parse (LLM → strict JSON → Zod) → server matchin
 - **Money** is integer paise. “Today” means India time, whatever the server's time zone.
 - **Spoken queries** are answered from SQL, never from the model's memory.
 - **Return rule:** a return reduces what the customer owes by its value minus any cash refunded. “Payments received” counts credit repayments; cash taken during a sale is shown separately on the summary.
-- **Access:** staff sign in with a hashed 4-digit PIN (locked for a minute after 5 wrong tries). Staff see their own history and can undo only their own entries from today. AI keys stay on the server.
+- **Access:** people pick their name to sign in (no PIN), so owner and staff limits prevent mistakes but are not security. Staff see their own history and can undo only their own entries from today. AI keys stay on the server.
 
 ## Development and tests
 
@@ -111,7 +106,7 @@ LLM_API_KEY=your_key npm run test:parser   # also runs tests/utterances.json aga
 
 `tests/utterances.json` holds 18 sentences with their expected JSON. The prompt's few-shot examples deliberately use different sentences, so the live run is not just testing memorised answers.
 
-**Mic note:** browsers allow the microphone only on `https://` or `http://localhost`. Any hosted link must use HTTPS. Serve it behind a reverse proxy with TLS and change the seed PINs first.
+**Mic note:** browsers allow the microphone only on `https://` or `http://localhost`. Any hosted link must use HTTPS. Because there is no PIN, any hosted link must also be protected by a login at the reverse proxy.
 
 ## Demo script (3 minutes)
 
@@ -119,7 +114,7 @@ Steps 3–5 need `LLM_API_KEY` (and `STT_API_KEY`, or a browser with speech reco
 
 | Time | Do | Show |
 | --- | --- | --- |
-| 0:00 | `docker compose up --build`, open <http://localhost:3000>, tap **Srinivas**, PIN `1234` | One command, PIN login |
+| 0:00 | `docker compose up --build`, open <http://localhost:3000>, tap **Srinivas** | One command, staff picker |
 | 0:20 | Point at Home | Today's sales, credit and payments from seed data |
 | 0:35 | Say *“Ramesh ko 20 piece Kanchi silk, 1200 rate, aadha udhaar… nahi, 15 piece.”* | It asks “Ramesh Kumar ya Ramesh Reddy?” → say or tap **Ramesh Kumar** |
 | 1:00 | Listen to the read-back, then say **“haan”** | ~~20~~ → 15, ₹18,000 / ₹9,000 / ₹9,000. Stock 40 → 25, balance → ₹24,500, History updated |

@@ -20,21 +20,20 @@ const call = async (path: string, body?: unknown, token?: string, method = body 
   });
   return { status: response.status, body: (await response.json()) as any };
 };
-const login = async (staff_id: number, pin: string) => (await call('/auth/login', { staff_id, pin })).body.token as string;
+const login = async (staff_id: number) => (await call('/auth/login', { staff_id })).body.token as string;
 
 describe('without any keys', () => {
   it('reports what is available', async () => {
     expect((await call('/health')).body).toMatchObject({ ok: true, llm: false, stt: false, tts: 'browser' });
   });
 
-  it('requires a PIN session for data', async () => {
+  it('requires a signed-in session for data', async () => {
     expect((await call('/customers')).status).toBe(401);
-    expect((await call('/auth/login', { staff_id: 1, pin: '0000' })).status).toBe(401);
-    expect(JSON.stringify((await call('/auth/staff')).body)).not.toContain('pin');
+    expect((await call('/auth/login', { staff_id: 999 })).status).toBe(401);
   });
 
   it('returns a clear "key not set" error for AI endpoints', async () => {
-    const token = await login(1, '1234');
+    const token = await login(1);
     const parse = await call('/parse', { transcript: 'RK ko 5 kilo toor dal' }, token);
     expect(parse).toMatchObject({ status: 503, body: { code: 'LLM_KEY_NOT_SET' } });
     expect((await call('/stt', {}, token)).body.code).toBe('STT_KEY_NOT_SET');
@@ -42,7 +41,7 @@ describe('without any keys', () => {
   });
 
   it('manual entry goes draft -> commit, creating a confirmed new customer', async () => {
-    const token = await login(2, '1111');
+    const token = await login(2);
     const product = t.product('Bedsheet');
     const draft = await call('/draft', {
       type: 'sale', language: 'hi', payment_hint: 'half_credit', paid_paise: null, spoken_total_paise: null, corrections: [],
@@ -60,21 +59,15 @@ describe('without any keys', () => {
   });
 
   it('enforces owner-only actions and scopes staff history', async () => {
-    const token = await login(2, '1111');
-    expect((await call('/staff', { name: 'X', pin: '2222', role: 'owner' }, token)).status).toBe(403);
+    const token = await login(2);
+    expect((await call('/staff', { name: 'X', role: 'owner' }, token)).status).toBe(403);
     expect((await call('/shop', { name: 'Hacked' }, token, 'PATCH')).status).toBe(403);
     const history = await call('/entries?staff_id=1', undefined, token);
     expect(new Set(history.body.map((e: any) => e.staff_id))).toEqual(new Set([2]));
   });
 
   it('validates request bodies', async () => {
-    const token = await login(1, '1234');
+    const token = await login(1);
     expect((await call('/entries', { type: 'sale' }, token)).status).toBe(400);
-  });
-
-  it('locks a PIN after repeated wrong guesses', async () => {
-    const statuses = [];
-    for (let i = 0; i < 6; i++) statuses.push((await call('/auth/login', { staff_id: 2, pin: '9999' })).status);
-    expect(statuses.at(-1)).toBe(429);
   });
 });

@@ -83,6 +83,8 @@ const MIGRATIONS: string[] = [
   CREATE TRIGGER entry_items_no_delete BEFORE DELETE ON entry_items
   BEGIN SELECT RAISE(ABORT, 'entry items are append-only'); END;
   `,
+  // Sign-in no longer uses a PIN.
+  'ALTER TABLE staff DROP COLUMN pin_hash;',
 ];
 
 export function migrate(sqlite: Database.Database): void {
